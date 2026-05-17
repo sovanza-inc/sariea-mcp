@@ -1,0 +1,52 @@
+name: Deploy MCP server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: mcp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Push to mcp.sariea.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Type-check
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc -p . --noEmit
+
+      - name: Configure SSH for the VPS
+        env:
+          DEPLOY_KEY: ${{ secrets.MCP_DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf "%s\n" "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H 92.113.26.68 >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Trigger remote deploy
+        run: |
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+              -i ~/.ssh/id_ed25519 root@92.113.26.68 deploy
+
+      - name: Smoke-test public endpoint
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -sSf https://mcp.sariea.com/health > /tmp/h.json; then
+              cat /tmp/h.json
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "health endpoint never returned 200" >&2
+          exit 1

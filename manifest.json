@@ -1,0 +1,110 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-manifest.json",
+  "name": "Sariea",
+  "slug": "sariea",
+  "displayName": "Sariea — Home & Service Marketplace",
+  "version": "0.1.0",
+  "description": "Browse the Sariea services catalog, register a new account, and walk the full bidding-request lifecycle — create a request, see vendor bids, accept one, and receive a checkout URL — directly from your AI assistant. Sariea is Saudi Arabia's on-demand home and professional services marketplace.",
+  "shortDescription": "Book home services on Sariea (Saudi Arabia) from your AI assistant.",
+  "homepage": "https://sariea.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sovanza-inc/sariea-monorepo",
+    "directory": "mcp_server"
+  },
+  "license": "Proprietary",
+  "author": {
+    "name": "Sariea",
+    "url": "https://sariea.com",
+    "email": "support@sariea.com"
+  },
+  "icon": "https://sariea.com/favicon.ico",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://mcp.sariea.com/mcp"
+  },
+  "auth": {
+    "type": "oauth2",
+    "discoveryUrl": "https://mcp.sariea.com/.well-known/oauth-authorization-server",
+    "protectedResourceDiscoveryUrl": "https://mcp.sariea.com/.well-known/oauth-protected-resource",
+    "supportsDynamicClientRegistration": true,
+    "registrationEndpoint": "https://mcp.sariea.com/oauth/register",
+    "authorizationEndpoint": "https://mcp.sariea.com/oauth/authorize",
+    "tokenEndpoint": "https://mcp.sariea.com/oauth/token",
+    "scopes": ["mcp"],
+    "pkceRequired": true,
+    "pkceMethods": ["S256"],
+    "tokenAuthMethods": ["none"],
+    "userExperience": "User signs in with their Sariea phone number; a one-time code is texted via SMS."
+  },
+  "categories": [
+    "ecommerce",
+    "marketplace",
+    "booking",
+    "services"
+  ],
+  "keywords": [
+    "sariea",
+    "saudi-arabia",
+    "ksa",
+    "home-services",
+    "booking",
+    "marketplace",
+    "bidding",
+    "cleaning",
+    "plumbing",
+    "electrical"
+  ],
+  "regions": ["SA"],
+  "languages": ["en", "ar"],
+  "supportedClients": ["claude.ai", "claude-desktop", "claude-code", "chatgpt", "cursor", "cline", "continue", "windsurf"],
+  "tools": [
+    {
+      "name": "get_my_profile",
+      "description": "Return the signed-in Sariea user profile (name, phone, email, address, wallet points)."
+    },
+    {
+      "name": "list_categories",
+      "description": "List all top-level Sariea service categories the user can browse."
+    },
+    {
+      "name": "list_subcategories",
+      "description": "List subcategories under a Sariea category."
+    },
+    {
+      "name": "create_booking_request",
+      "description": "Create a new service request (bidding flow). Vendors will bid on the request and the user can later accept one."
+    },
+    {
+      "name": "list_my_requests",
+      "description": "List the signed-in user's open and past service requests."
+    },
+    {
+      "name": "view_bids",
+      "description": "View all bids submitted by vendors on a specific service request."
+    },
+    {
+      "name": "accept_bid",
+      "description": "Accept one specific vendor bid. Returns a checkout URL the user opens in their browser to complete payment."
+    },
+    {
+      "name": "list_my_orders",
+      "description": "List the signed-in user's past direct (non-bidding) orders."
+    }
+  ],
+  "links": {
+    "website": "https://sariea.com",
+    "support": "mailto:support@sariea.com",
+    "privacy": "https://sariea.com/privacy-policy",
+    "terms": "https://sariea.com/terms-and-conditions",
+    "appStoreIOS": "https://apps.apple.com/app/sariea",
+    "playStoreAndroid": "https://play.google.com/store/apps/details?id=com.sariea.ksa"
+  },
+  "examples": [
+    "I need a plumber to fix a leaky kitchen sink in Riyadh — budget around 200 SAR",
+    "Show me all my open Sariea service requests",
+    "List Sariea's home cleaning subcategories",
+    "Accept the cheapest bid on my request #1234"
+  ],
+  "screenshots": []
+}
