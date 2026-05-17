@@ -7,7 +7,8 @@ Lets ChatGPT, Claude, Cursor, and any other MCP-compatible client browse the Sar
 - **Hosted endpoint:** https://mcp.sariea.com/mcp
 - **OAuth discovery:** https://mcp.sariea.com/.well-known/oauth-authorization-server
 - **Marketplace:** https://sariea.com
-- **Mobile apps:** [iOS](https://apps.apple.com/app/sariea) · [Android](https://play.google.com/store/apps/details?id=com.sariea.ksa)
+- **Customer apps:** [iOS](https://apps.apple.com/pk/app/sariea/id6744682900) · [Android](https://play.google.com/store/apps/details?id=com.sariea.ksa)
+- **Partner apps:** [iOS](https://apps.apple.com/pk/app/sariea-partner/id6744829049) · [Android](https://play.google.com/store/apps/details?id=com.sariea.sarieapartner)
 
 ## What it does
 

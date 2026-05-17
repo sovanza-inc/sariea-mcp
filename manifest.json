@@ -97,8 +97,10 @@
     "support": "mailto:support@sariea.com",
     "privacy": "https://sariea.com/privacy-policy",
     "terms": "https://sariea.com/terms-and-conditions",
-    "appStoreIOS": "https://apps.apple.com/app/sariea",
-    "playStoreAndroid": "https://play.google.com/store/apps/details?id=com.sariea.ksa"
+    "customerAppStoreIOS": "https://apps.apple.com/pk/app/sariea/id6744682900",
+    "customerPlayStoreAndroid": "https://play.google.com/store/apps/details?id=com.sariea.ksa",
+    "partnerAppStoreIOS": "https://apps.apple.com/pk/app/sariea-partner/id6744829049",
+    "partnerPlayStoreAndroid": "https://play.google.com/store/apps/details?id=com.sariea.sarieapartner"
   },
   "examples": [
     "I need a plumber to fix a leaky kitchen sink in Riyadh — budget around 200 SAR",
